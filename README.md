@@ -37,6 +37,11 @@ npm run build             # ينتج مجلد dist/
 ```
 ارفع مجلد `dist/` على استضافة الجامعة أو على Vercel / Netlify / Cloudflare Pages.
 
+> **مهم عند الرفع على خادم الجامعة:** التطبيق أحادي الصفحة (SPA)، لذا يجب توجيه جميع المسارات
+> إلى `index.html` وإلا ظهر خطأ 404 عند تحديث الصفحة. ملف `public/.htaccess` يتكفّل بذلك على
+> خوادم Apache تلقائياً، و`public/_redirects` على Netlify، و`vercel.json` على Vercel.
+> على Nginx أضف: `location / { try_files $uri /index.html; }`
+
 ### د) أول دخول
 - سجّل حساباً بالبريد الجامعي لمديرة الوحدة (`n.almutairi@qu.edu.sa`)،
   وحساباً لسعادة عميد الكلية (`dean@qu.edu.sa`) — يُمنح تلقائياً دور `supervisor`.
@@ -51,6 +56,8 @@ select id, 'judge' from profiles where email = 'someone@qu.edu.sa';
 
 ## 3. هيكل المشروع
 ```
+public/                 الأيقونة وملفات إعادة التوجيه (.htaccess و _redirects)
+vercel.json netlify.toml إعدادات النشر — توجيه كل المسارات إلى index.html
 supabase/schema.sql     مخطط قاعدة البيانات + سياسات الصلاحيات (RLS)
 supabase/seed.sql       البيانات الأولية من ملفات الوحدة
 src/lib/supabase.js     تهيئة العميل + دالة تسجيل العمليات
